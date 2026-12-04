@@ -154,12 +154,11 @@ const games = [
   },
 ];
 
-// The unhashed steam/apps/<appid>/header.jpg path stops following a game's
-// store art, and can be left serving a long-finished promo banner.
 /** @param {(typeof games)[number]} game */
 async function currentHeader(game) {
   const raw = await simpleGet("https://store.steampowered.com/api/appdetails", {
     qs: { appids: String(game.appid), filters: "basic" },
+    timeout: 5_000,
   });
 
   try {
