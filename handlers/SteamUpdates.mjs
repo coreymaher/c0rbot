@@ -117,7 +117,6 @@ const games = [
     appid: 1623730,
     name: "Palworld",
     key: "palworld_updates",
-    // The unhashed header.jpg is stuck on the Dec 2024 Feybreak promo banner
     thumbnail:
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1623730/3b8e3d031e8e660378eaf91fa5c0f6722c5ea8a8/header.jpg",
     eventTypes: DEFAULT_EVENT_TYPES,
