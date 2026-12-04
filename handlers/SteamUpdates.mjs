@@ -114,6 +114,14 @@ const games = [
     eventTypes: DEFAULT_EVENT_TYPES,
   },
   {
+    appid: 1623730,
+    name: "Palworld",
+    key: "palworld_updates",
+    thumbnail:
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1623730/3b8e3d031e8e660378eaf91fa5c0f6722c5ea8a8/header.jpg",
+    eventTypes: DEFAULT_EVENT_TYPES,
+  },
+  {
     // Point releases (6.45, 6.45.1) come from the RSS feed in NoMansSky.mjs, which
     // Steam does not carry. Steam has the other half: the marquee update posts, which
     // carry no version number and so cannot be picked out of that feed. Type 14 is
