@@ -154,6 +154,25 @@ const games = [
   },
 ];
 
+// The unhashed steam/apps/<appid>/header.jpg path stops following a game's
+// store art, and can be left serving a long-finished promo banner.
+/** @param {(typeof games)[number]} game */
+async function currentHeader(game) {
+  const raw = await simpleGet("https://store.steampowered.com/api/appdetails", {
+    qs: { appids: String(game.appid), filters: "basic" },
+  });
+
+  try {
+    /** @type {any} */
+    const details = JSON.parse(raw ?? "");
+    const url = details[game.appid]?.data?.header_image;
+    if (typeof url === "string") return url;
+  } catch {}
+
+  console.log(`No store header for ${game.name}, using the fallback`);
+  return game.thumbnail;
+}
+
 /** @param {(typeof games)[number]} game */
 async function processGame(game) {
   try {
@@ -198,6 +217,8 @@ async function processGame(game) {
 
     let hasNewEvents = false;
     const updatedTracking = { ...lastSeenByType };
+    /** @type {string | undefined} */
+    let thumbnail;
 
     for (const eventType of game.eventTypes) {
       // Steam returns events newest-first, so the stored gid acts as a
@@ -238,7 +259,7 @@ async function processGame(game) {
             ? game.newsUrl(gid)
             : `https://store.steampowered.com/news/app/${game.appid}/view/${gid}`,
           thumbnail: {
-            url: game.thumbnail,
+            url: (thumbnail ??= await currentHeader(game)),
           },
         };
 
