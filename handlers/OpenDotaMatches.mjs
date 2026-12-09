@@ -205,12 +205,15 @@ async function loadMatches(users, matches) {
   );
 }
 
+// Seasonal events (Diretide, Dark Carnival) all report this mode.
+const EVENT_GAME_MODE = 19;
+
 /**
  * @param {number} modeID
  * @param {Record<string, any>} config
  */
 function getGameMode(modeID, config) {
-  if (modeID === 19 && "event_name" in config) {
+  if (modeID === EVENT_GAME_MODE && "event_name" in config) {
     return config.event_name;
   }
 
@@ -363,6 +366,10 @@ function createDiscordMessageForMatch(steamID, user, matchID, match, config) {
     name: "more",
     value: `[dotabuff](https://www.dotabuff.com/matches/${matchID}) | [opendota](https://opendota.com/matches/${matchID})`,
   });
+
+  if (match.game_mode === EVENT_GAME_MODE) {
+    return { embed };
+  }
 
   const components = [
     {
